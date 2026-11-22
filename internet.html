@@ -30,6 +30,10 @@
             -webkit-font-smoothing: antialiased;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background-color: var(--bg-page);
             color: var(--text-main);
@@ -203,8 +207,8 @@
         .component-name { font-weight: 600; color: var(--text-main); display: block; margin-bottom: 2px; }
         .component-desc { color: var(--text-muted); }
 
-        /* SECCIÓN FOCUZ CON ENLACE INTERACTIVO */
-        .focuz-section {
+        /* SECCIÓN DIAGNÓSTICO DE ACTUALIZACIONES (REEMPLAZO DE FOCUZ) */
+        .updates-section {
             display: block;
             text-decoration: none;
             background: linear-gradient(135deg, rgba(175, 82, 222, 0.1) 0%, rgba(41, 151, 255, 0.1) 100%);
@@ -217,22 +221,24 @@
             cursor: pointer;
         }
 
-        .focuz-section:hover {
+        .updates-section:hover {
             transform: translateY(-4px);
             border-color: rgba(175, 82, 222, 0.6);
             background: linear-gradient(135deg, rgba(175, 82, 222, 0.18) 0%, rgba(41, 151, 255, 0.18) 100%);
         }
 
-        .focuz-header {
+        .updates-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 20px;
             border-bottom: 1px solid var(--border-card);
             padding-bottom: 15px;
+            gap: 12px;
+            flex-wrap: wrap;
         }
 
-        .focuz-title {
+        .updates-title {
             font-size: 22px;
             font-weight: 600;
             color: var(--text-main);
@@ -242,53 +248,43 @@
             gap: 10px;
         }
 
-        .focuz-title::after {
+        .updates-title::after {
             content: "↗";
             font-size: 20px;
             color: var(--accent-purple);
             transition: transform 0.3s ease;
         }
 
-        .focuz-section:hover .focuz-title::after {
+        .updates-section:hover .updates-title::after {
             transform: translate(3px, -3px);
         }
 
-        .focuz-grid {
+        .updates-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
             margin-top: 20px;
         }
 
-        .focuz-col {
-            background: rgba(0, 0, 0, 0.4);
+        .update-item-card {
+            background: rgba(0, 0, 0, 0.45);
             padding: 20px;
             border-radius: 16px;
             border: 1px solid var(--border-card);
         }
 
-        .focuz-col h5 {
+        .update-item-card h5 {
             font-size: 14px;
             font-weight: 600;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            color: var(--accent-blue);
         }
 
-        .focuz-col.advantages h5 { color: var(--accent-green); }
-        .focuz-col.disadvantages h5 { color: var(--accent-orange); }
-
-        .focuz-col ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
+        .update-item-card p {
             font-size: 13px;
             color: var(--text-muted);
-            line-height: 1.6;
-        }
-
-        .focuz-col ul li {
-            margin-bottom: 8px;
+            line-height: 1.55;
+            margin: 0;
         }
 
         /* SECCIÓN GOOGLE TV EXCLUSIVA */
@@ -383,7 +379,6 @@
         @media (max-width: 992px) { 
             .grid-devices { grid-template-columns: repeat(2, 1fr); } 
             .gtv-features-container { flex-direction: column; gap: 15px; }
-            .focuz-grid { grid-template-columns: 1fr; }
         }
         @media (max-width: 768px) {
             .apple-container { padding: 30px 20px; }
@@ -400,11 +395,10 @@
     </div>
 
     <nav class="nav-bar">
-        <a href="#">Documentación</a>
-        <a href="http://aftv.news/5285937" target="_blank" rel="noopener noreferrer">Protocolo Focuz</a>
-        <a href="#">Ajustes Google TV</a>
-        <a href="#">Guía de Rendimiento</a>
-        <a href="#">Soporte Android TV</a>
+        <a href="#dispositivos">Dispositivos</a>
+        <a href="http://aftv.news/5285937" target="_blank" rel="noopener noreferrer">Diagnóstico Apps</a>
+        <a href="#ajustes-gtv">Ajustes Google TV</a>
+        <a href="#optimizacion">Guía de Rendimiento</a>
     </nav>
 
     <main class="main-wrapper">
@@ -415,7 +409,7 @@
             <p class="header-subtitle">Centro de conocimiento técnico, distribución de recursos y optimización avanzada de capas del sistema para dispositivos Smart TV y Google TV.</p>
 
             <!-- CONTENEDOR GRID DE HARDWARE -->
-            <div class="grid-devices">
+            <div id="dispositivos" class="grid-devices">
                 <!-- Tarjeta Google TV Pro -->
                 <div class="card-device">
                     <div class="card-tag">Google TV OS</div>
@@ -493,39 +487,41 @@
                 </div>
             </div>
 
-            <!-- SECCIÓN FOCUZ COMPLETAMENTE CLICKEABLE -->
-            <a href="http://aftv.news/5285937" target="_blank" rel="noopener noreferrer" class="focuz-section">
-                <div class="focuz-header">
-                    <h3 class="focuz-title">🦅 Protocolo Focuz (El Guardián Nocturno)</h3>
-                    <span style="font-size: 11px; font-weight: 600; color: #ffffff; background: rgba(175,82,222,0.2); padding: 4px 10px; border-radius: 20px;">MÓDULO DE RED NEGRO</span>
+            <!-- SECCIÓN REEMPLAZADA: DIAGNÓSTICO DE ACTUALIZACIONES -->
+            <a href="http://aftv.news/5285937" target="_blank" rel="noopener noreferrer" class="updates-section">
+                <div class="updates-header">
+                    <h3 class="updates-title">🔄 Diagnóstico de Actualizaciones y Sincronización de Apps</h3>
+                    <span style="font-size: 11px; font-weight: 600; color: #ffffff; background: rgba(175,82,222,0.2); padding: 4px 10px; border-radius: 20px;">CAUSAS PRINCIPALES</span>
                 </div>
                 <p style="font-size: 14px; line-height: 1.6; margin: 0 0 20px 0; color: var(--text-muted);">
-                    <strong>Focuz</strong> simula la esencia de un veloz pajarraco negro que sobrevuela el sistema en busca de latencia residual. Su función es interceptar y estabilizar los paquetes de datos errantes para asegurar transmisiones fluidas en streaming continuo.
+                    Comprende por qué las aplicaciones solicitan actualizaciones repentinas, desaparecen los avisos sin intervención manual o presentan desincronización entre tiendas del sistema:
                 </p>
-                <div class="focuz-grid">
-                    <div class="focuz-col advantages">
-                        <h5>Ventajas</h5>
-                        <ul>
-                            <li><strong>Reducción de Ping:</strong> Limpia la ruta de paquetes perdidos instantáneamente.</li>
-                            <li><strong>Bajo Consumo:</strong> Su núcleo opera en segundo plano sin acaparar memoria RAM.</li>
-                            <li><strong>Modo Invisible:</strong> No interfiere con las notificaciones de otras aplicaciones.</li>
-                        </ul>
-                    </div
-
-
-                    <div class="focuz-col disadvantages">
-                        <h5>Desventajas</h5>
-                        <ul>
-                            <li><strong>Vigilancia Agresiva:</strong> Puede bloquear temporalmente conexiones seguras no verificadas.</li>
-                            <li><strong>Reinicio de Sockets:</strong> Exige reiniciar flujos de red si detecta microcortes prolongados.</li>
-                            <li><strong>Incompatibilidad Legacy:</strong> No opera correctamente en arquitecturas de hardware muy antiguas.</li>
-                        </ul>
+                <div class="updates-grid">
+                    <div class="update-item-card">
+                        <h5>1. Actualizaciones automáticas en segundo plano</h5>
+                        <p>La tienda (como Google Play Store o la tienda del fabricante) descarga e instala la versión nueva sola cuando tienes Wi-Fi, batería suficiente o el equipo en reposo.</p>
+                    </div>
+                    <div class="update-item-card">
+                        <h5>2. Despliegues escalonados (Rollouts)</h5>
+                        <p>Los desarrolladores liberan actualizaciones por etapas o regiones; el aviso puede aparecer antes de que el paquete termine de propagarse a tu cuenta o dispositivo.</p>
+                    </div>
+                    <div class="update-item-card">
+                        <h5>3. Caché o datos desactualizados de la tienda</h5>
+                        <p>La tienda puede mostrar un aviso pendiente por información guardada en caché y corregirse sola al refrescarse.</p>
+                    </div>
+                    <div class="update-item-card">
+                        <h5>4. Verificación temporal del servidor o sesión</h5>
+                        <p>Algunas apps consultan al servidor si tu versión es compatible y, tras un fallo de red o reintento automático, vuelven a funcionar sin pedir actualización.</p>
+                    </div>
+                    <div class="update-item-card">
+                        <h5>5. Más de una tienda de apps</h5>
+                        <p>En marcas con tienda propia (como Xiaomi), una tienda puede pedir actualizar mientras la otra ya lo hizo o viceversa.</p>
                     </div>
                 </div>
             </a>
 
             <!-- SECCIÓN INTEGRAL DE GOOGLE TV -->
-            <div class="googletv-info-section">
+            <div id="ajustes-gtv" class="googletv-info-section">
                 <div class="gtv-header">
                     <h3 class="gtv-title">📺 Domina el Ecosistema Google TV</h3>
                     <span style="font-size: 11px; font-weight: 600; color: #ffffff; background: rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 20px;">GUÍA TÉCNICA</span>
@@ -556,7 +552,7 @@
             </div>
 
             <!-- CAJA DE SOLUCIONES Y OPTIMIZACIÓN -->
-            <div class="solution-box">
+            <div id="optimizacion" class="solution-box">
                 <h3 class="solution-title">⚡ Pasos para una Experiencia Multimedia Perfecta</h3>
                 <p class="solution-text">
                     Sigue esta pequeña guía de mantenimiento preventivo en tu dispositivo Smart TV o TV Box:
